@@ -97,6 +97,9 @@ class HpcRunTests(unittest.TestCase):
             res = self.run_cmd(["-t", "1", "--host", "u@h", "--ssh", str(stub), "sleep 5"])
             self.assertEqual(res.returncode, 124)
             self.assertIn("timed out after 1s", res.stderr)
+            self.assertIn("Login nodes are for short checks", res.stderr)
+            self.assertIn("hpc-hold", res.stderr)
+            self.assertIn("bsub -Is", res.stderr)
 
     def test_command_mode_disconnects_stdin_to_dev_null(self):
         with tempfile.TemporaryDirectory() as tmp:

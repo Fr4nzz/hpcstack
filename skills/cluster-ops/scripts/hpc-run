@@ -109,7 +109,7 @@ fi
 if (( rc == 127 )) && grep -qE '(^|[: /])b(jobs|sub|kill|queues|hosts|acct|hist|mod|hpart|peek|stop|resume|mig|switch)([: ]|$).*not found' "$errfile"; then
   echo "hpc-run: LSF not on PATH (exit 127): the remote shell did not load the LSF profile" >&2
 elif (( rc == 124 && TIMEOUT > 0 )); then
-  echo "hpc-run: timed out after ${TIMEOUT}s (raise with -t SECS)" >&2
+  echo "hpc-run: timed out after ${TIMEOUT}s. Login nodes are for short checks: put data loading, Python runs and tests in a job (hpc-hold for one-shot batch, bsub -Is for a shell); raise -t only for slow light commands such as a big ls or find." >&2
 fi
 
 exit "$rc"
